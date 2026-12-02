@@ -50,7 +50,7 @@
 - 주요 화면
   - 지도(`MapView`): 위치 검색 → 지도 클릭으로 캡처 범위 지정 → 템플릿(위성 이미지) 제작. 오른쪽에 반경·지도 종류·출력 회사 설정.
     - 도시소식 레이어: 왼쪽 패널 버튼으로 켠다. `plans/2026-11-city-news-map/`
-  - 도시뉴스(`/news`): 두 갈래. 브리핑(LLM 이 매일 묶어 쓴 글, `plans/2026-06-news-ai-digest/`)과 보도자료 풀이(국토부 보도자료 1건 = 글 1편, `plans/2026-11-city-news-map/explainer.md`). 10건씩 페이지로 본다(`?track=press&page=`).
+  - 도시뉴스(`/news`): 브리핑 한 갈래(LLM 이 매일 묶어 쓴 글, `plans/2026-06-news-ai-digest/`). 10건씩 페이지로 본다(`?page=`). 보도자료 풀이 글(`plans/2026-11-city-news-map/explainer.md`)은 2026-12-02부터 목록에서 빠지고 지도에서만 열린다. 보도자료를 브리핑에 합치는 일은 `plans/2026-12-news-unify/`.
   - 공지사항, 사용법(시작하기·템플릿 만들기·부가 설정·캡처·저장·도시소식 지도·도시뉴스), FAQ
 - 상태: Pinia 스토어(`store/map.js`, `news.js`, `notice.js`, `pressMap.js` 등). 지도 설정 일부는 localStorage 에 저장.
 - 빌드 환경변수: `VUE_APP_API_URL`, 점검 배너(`VUE_APP_MAINTENANCE_*`, `decisions/2026-11-25-maintenance-banner.md`).
