@@ -1,7 +1,7 @@
 # 도시뉴스 한 갈래로: 보도자료를 브리핑에 합치기
 
 > 상태: 1단계(풀이 갈래 숨기기) PR, 2단계(브리핑에 합치기) PR · 시작: 2026-12-02 · 관련 레포: API, Front
-> 관련 PR: 1단계 Mapshot-API #146, Mapshot-Front #89 · 2단계 Mapshot-API `feat/briefing-press`, Mapshot-Front `feat/briefing-press`
+> 관련 PR: 1단계 Mapshot-API #146, Mapshot-Front #89 · 2단계 Mapshot-API #147, Mapshot-Front #90
 > 이전 기획: [../2026-11-city-news-map/explainer.md](../2026-11-city-news-map/explainer.md)(보도자료 풀이 글), [../2026-06-news-ai-digest/](../2026-06-news-ai-digest/)(브리핑)
 
 ## 왜 하나
