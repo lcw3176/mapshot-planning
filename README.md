@@ -14,7 +14,8 @@ mapshot-planning/
 ├── rules/                    규칙
 │   ├── common-rules.md       두 레포 공통 규칙
 │   ├── api-code.md           Mapshot-API 코드 규약
-│   └── front-code.md         Mapshot-Front 코드 규약
+│   ├── front-code.md         Mapshot-Front 코드 규약
+│   └── post-deploy-qa.md     배포 후 점검 목록
 ├── architecture/             시스템 구성 소개
 │   └── overview.md
 ├── decisions/                결정 기록. 결정 하나 = 파일 하나
