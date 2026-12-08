@@ -56,12 +56,15 @@ src/
 - 모든 화면은 지연 로딩한다: `component: () => import(/* webpackChunkName: "<이름>" */ '../views/XxxView.vue')`.
 - 라우트마다 `name` 을 단다. 화면 분기(광고를 띄울지 등)는 경로 문자열이 아니라 `$route.name` 으로 판단한다.
 - 없는 경로는 `/404`(`NotFoundView`)로 보낸다.
+- 같은 라우트 안에서 파라미터만 바뀌면(`/news/1` → `/news/2`, 뒤로 가기 포함) 컴포넌트를 재사용해 `created` 가 다시 돌지 않는다.
+  파라미터로 데이터를 불러오는 화면은 그 prop 을 `watch` 해서 다시 부르고, 늦게 온 이전 응답은 버린다(Front #92, 2026-12-08).
 
 ## 5. 스타일
 
 - 컴포넌트 전용 스타일은 `<style scoped>`.
 - 카카오맵 오버레이처럼 `#map` 안에 그려지는 요소는 scoped 가 닿지 않는다. `src/assets/css/map.css` 에 `.map_wrap #map ...` 접두로 쓴다.
 - `public/index.html` 의 전역 글자 크기 규칙 때문에 글자 크기가 상속되지 않는다. 글자 요소마다 크기를 직접 준다.
+  - Vuetify 컴포넌트(`v-list-item` 등) 안쪽 요소도 마찬가지라, 감싼 요소에 크기를 줘도 안쪽은 16px 로 커진다. 안쪽 요소까지 선택자로 지정한다(일반/위성 버튼, Front #91).
   - 문장 안의 `a`·`em`·`strong`·`span` 은 `font-size: inherit` 로 주변 크기를 따르게 한다. 그냥 두면 주변보다 커져 줄이 어긋나고 글자가 겹쳐 보인다(사용법 페이지, 2026-11-25).
 - 강조는 굵게(`<strong>`)만 쓴다. 기울임(`<em>`, `font-style: italic`)은 한글 폰트에 기울인 글꼴이 없어 브라우저가 억지로 기울여 그리면서 옆 글자와 겹쳐 보인다(사용법 페이지, 2026-11-26).
 - 색은 Vuetify 테마 색(`primary`, `success` 등, `main.js`)을 먼저 쓴다.

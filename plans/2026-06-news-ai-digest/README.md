@@ -8,6 +8,9 @@
 - [frontend.md](frontend.md): 브리핑 읽기 화면, 렌더링 규칙 (원래 `Mapshot-API:docs/frontend-news-digest.md`)
 
 > 2026-11-25: 도시뉴스가 두 갈래가 된다. 이 기획은 '브리핑'(하루 1편) 갈래다. 보도자료 1건 = 글 1편인 '보도자료 풀이'는 `plans/2026-11-city-news-map/explainer.md`.
+>
+> 2026-12-07: 다시 한 갈래가 됐다. 브리핑이 그사이 모은 국토부 보도자료도 '국토교통부 보도자료' 묶음으로 같이 싣는다.
+> 보도자료 요약은 뉴스 요약과 따로 부른다(`BriefingPressWriter`). 자세한 건 `plans/2026-12-news-unify/README.md`.
 
 ## 알려진 문제 (2026-11-25 점검)
 

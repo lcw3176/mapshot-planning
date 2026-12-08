@@ -33,14 +33,17 @@ mapshot-planning/
 
 | 기획 | 상태 | 레포 |
 |---|---|---|
-| [도시소식 지도 레이어](plans/2026-11-city-news-map/README.md) · [2단계 보도자료 풀이](plans/2026-11-city-news-map/explainer.md) | 운영 중, 풀이 글 품질 확인 대기 | API, Front |
+| [도시뉴스 한 갈래로(보도자료를 브리핑에 합치기)](plans/2026-12-news-unify/README.md) | 운영 중(2026-12-07 배포), 첫 주 브리핑 확인 중 | API, Front |
+| [도시소식 지도 레이어](plans/2026-11-city-news-map/README.md) · [2단계 보도자료 풀이](plans/2026-11-city-news-map/explainer.md) | 지도 레이어 운영 중. 풀이 글은 일원화로 생성 중단(기존 글은 지도에서만) | API, Front |
 | [도시뉴스 AI 브리핑](plans/2026-06-news-ai-digest/README.md) | 운영 중 | API, Front |
+| [지도 이미지 생성 방식 약관 검토](plans/2026-11-map-generation/reports/지도%20이미지%20생성%20약관%20검토.md) | 조사 완료(2026-11-25), 후속 미정 | - |
 | [필지 정보 조회](plans/archive/2026-parcel-info/README.md) | 제거(2026-11) | API, Front |
 
 ## 결정 목록
 
 | 날짜 | 결정 |
 |---|---|
+| 2026-11-26 | [세 지도 회사의 출력 범위를 맞추고, 분홍 칸은 실제 출력 범위로 반듯하게 그린다](decisions/2026-11-26-capture-extent.md) |
 | 2026-11-25 | [지도 SDK 리소스는 공식 로더로만, 지도 이미지 저장을 지시하지 않는다](decisions/2026-11-25-map-sdk-resources.md) |
 | 2026-11-25 | [배포 중단은 이미지 먼저 받기로 줄이고, 무중단은 DB 이전 뒤에](decisions/2026-11-25-deploy-downtime.md) |
 | 2026-11-25 | [Grafana 관련 설정과 의존성을 API 에서 뺀다](decisions/2026-11-25-remove-grafana.md) |
