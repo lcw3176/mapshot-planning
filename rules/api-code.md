@@ -14,7 +14,8 @@ com.mapshot.api
 ```
 
 - 의존 방향은 `presentation → application → domain` 한 방향이다. `infra` 는 어느 레이어에서 써도 된다.
-  - 컨트롤러는 리포지토리를 직접 부르지 않는다. 서비스를 거친다.
+  `🔒 장치` `ArchitectureTest`: domain → application/presentation, application → presentation 의존을 막는다.
+  - 컨트롤러는 리포지토리를 직접 부르지 않는다. 서비스를 거친다. `🔒 장치` `ArchitectureTest`
   - `domain` 은 `application`·`presentation` 을 모른다.
 - 기능 이름으로 패키지를 나누고, 세 레이어에서 같은 이름을 쓴다. 예: `presentation/news`, `application/news`, `domain/news`.
 - 외부 API 클라이언트는 `infra/client/<서비스명>/` 에 두고, 요청·응답 모델은 그 아래 `model/` 에 둔다.
@@ -43,7 +44,7 @@ com.mapshot.api
 
 ## 4. 엔티티와 리포지토리 (domain)
 
-- 엔티티는 `@Entity` + Lombok `@Getter @NoArgsConstructor @AllArgsConstructor @Builder`. setter 는 두지 않는다.
+- 엔티티는 `@Entity` + Lombok `@Getter @NoArgsConstructor @AllArgsConstructor @Builder`. setter 는 두지 않는다. `🔒 장치` `ArchitectureTest`
   - 값을 바꿀 때는 `update(...)` 같은 의미 있는 메서드를 엔티티에 둔다.
   - 생성 시각이 필요하면 `infra/db/BaseTimeEntity` 를 상속한다(`createdDate`).
   - enum 컬럼은 `@Enumerated(EnumType.STRING)`.
@@ -84,3 +85,6 @@ com.mapshot.api
     API 문서는 공개하지 않는다. REST Docs(`document(...)`)는 쓰지 않는다(Mapshot-API PR #138 에서 제거).
 - 외부 API 는 실제로 부르지 않는다. 응답 JSON 파싱은 저장해둔 예시 JSON 으로 테스트한다.
 - 실행: `./gradlew test`. JDK 17 로 돌린다(Gradle 7.6 이라 JDK 21 기본이면 빌드 스크립트 단계에서 실패한다).
+  - 로컬 `gradlew` 에 실행 권한이 없으면 `JAVA_HOME=$(/usr/libexec/java_home -v 17) sh gradlew test`.
+- `🔒 장치` Claude Code Stop 훅(`Mapshot-API:.claude/hooks/verify-on-stop.sh`): 코드가 바뀐 턴은 JDK 17 로 컴파일 + `ArchitectureTest`·`SchemaSqlTest` 가 통과해야 끝난다.
+  전체 테스트는 PR 전에 돌리고, PR CI(`run-test`)가 한 번 더 돈다.

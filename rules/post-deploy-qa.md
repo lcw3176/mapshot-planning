@@ -2,6 +2,8 @@
 
 > 2026-12-07 만들었다. 운영(kmapshot.com, api.kmapshot.com)에 새로 배포한 뒤 이 순서대로 확인한다.
 > 사람이 해도 되고, Claude 가 브라우저와 curl 로 해도 된다. 기능이 바뀌면 이 목록도 같이 고친다.
+> Claude 로 할 때는 이 레포에서 `/post-deploy-qa` 를 부른다(`.claude/skills/post-deploy-qa/`). 0번의 curl 항목은 `smoke.sh` 가 한다.
+> 스킬은 이 목록을 따르기만 하니, 항목은 이 문서에서만 고친다.
 
 ## 원칙
 

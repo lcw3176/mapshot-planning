@@ -22,6 +22,7 @@ src/
 ## 2. 상태 관리 (Pinia)
 
 - 화면이 쓰는 데이터와 API 호출은 스토어에 둔다. 컴포넌트에서 axios 를 직접 부르지 않는다.
+  `🔒 장치` lint: `components/`·`views/` 에서 `axios` import 를 막는다.
 - 스토어 파일 `store/<기능>.js` 에서 `export const useXxxStore = defineStore('<id>', { state, getters, actions })` 로 만든다(Options 스토어).
   - 스토어 id 는 파일 이름과 같게 쓴다. 예: `store/news.js` → `defineStore('news', ...)`.
     지금 `news.js`(`'newsStore'`), `notice.js`(`'noticeStore'`)만 다르다. 손볼 때 맞춘다.
@@ -49,6 +50,7 @@ src/
   ```
 - 화면에 처음 필요한 데이터는 `created()` 에서 스토어 액션으로 불러온다.
 - 경로 값(`:id` 등)은 라우터에서 `props: true` 로 넘겨 `props` 로 받는다. 컴포넌트 안에서 `$route.params` 를 직접 읽지 않는다.
+  `🔒 장치` lint(스크립트·템플릿 모두).
 - UI 는 Vuetify 3 컴포넌트를 먼저 쓴다. 반응형 분기는 `useDisplay()`(`mdAndUp` 등)로 한다.
 
 ## 4. 라우터
@@ -67,6 +69,7 @@ src/
   - Vuetify 컴포넌트(`v-list-item` 등) 안쪽 요소도 마찬가지라, 감싼 요소에 크기를 줘도 안쪽은 16px 로 커진다. 안쪽 요소까지 선택자로 지정한다(일반/위성 버튼, Front #91).
   - 문장 안의 `a`·`em`·`strong`·`span` 은 `font-size: inherit` 로 주변 크기를 따르게 한다. 그냥 두면 주변보다 커져 줄이 어긋나고 글자가 겹쳐 보인다(사용법 페이지, 2026-11-25).
 - 강조는 굵게(`<strong>`)만 쓴다. 기울임(`<em>`, `font-style: italic`)은 한글 폰트에 기울인 글꼴이 없어 브라우저가 억지로 기울여 그리면서 옆 글자와 겹쳐 보인다(사용법 페이지, 2026-11-26).
+  `🔒 장치` lint: 템플릿의 `<em>`·`<i>` 를 막는다. CSS `font-style: italic` 은 리뷰로 본다.
 - 색은 Vuetify 테마 색(`primary`, `success` 등, `main.js`)을 먼저 쓴다.
 
 ## 6. 설정과 외부 스크립트
@@ -80,6 +83,8 @@ src/
 
 ## 7. 코드 모양
 
-- 들여쓰기 2칸, 세미콜론 없음, 작은따옴표, 함수 이름 뒤 공백(`created ()`) — `package.json` 의 `@vue/standard` 기준.
-  - 다만 지금 lint 가 돌지 않는다(`lintOnSave: false`, `eslint-plugin-vue` 미설치). 자동 검사는 없으니 손으로 맞춘다.
+- 들여쓰기 2칸, 세미콜론 없음, 작은따옴표, 함수 이름 뒤 공백(`created ()`) — `.eslintrc.js` 의 `@vue/standard` 기준.
+  - `🔒 장치` 2026-12-13 부터 lint 가 돈다: `npx vue-cli-service lint --no-fix`(검사만), `npm run lint`(자동 수정까지).
+    Claude Code Stop 훅이 코드가 바뀐 턴마다 lint + build 를 돌리고, PR 마다 GitHub Actions `lint-build` 가 한 번 더 돈다.
+  - 그 전(`lintOnSave: false`, `eslint-plugin-vue` 미설치) 쌓인 256건은 `--fix` 로 정리했다. 하나는 불리면 ReferenceError 가 나는 죽은 코드였다(`map.js` `displayInfowindow`).
 - 코드 주석에는 "왜 이렇게 했는지"를 쓴다(공통 규칙 1번). 함정이 있던 곳(애드센스 push, 지도 오버레이 스타일 등)은 그 자리에 주석을 남긴다.
