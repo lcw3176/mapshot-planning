@@ -2,7 +2,7 @@
 
 > 상태: 구현 (PR 리뷰 중)
 > 시작: 2026-12-13 · 관련 레포: API (어드민 화면은 mapshot-admin)
-> 관련 PR: Mapshot-API#150, mapshot-admin#12
+> 관련 PR: Mapshot-API#150(base 를 못 바꾼 채 머지돼 master 미반영) → Mapshot-API#151 로 재반영, mapshot-admin#12
 
 ## 왜 하나
 
