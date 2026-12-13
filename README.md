@@ -35,7 +35,7 @@ mapshot-planning/
 
 | 기획 | 상태 | 레포 |
 |---|---|---|
-| [도시뉴스 전면 개편](plans/2026-12-news-revamp/README.md) | 기획, 운영자 승인 대기 (레퍼런스 조사 완료) | API, Front |
+| [도시뉴스 전면 개편](plans/2026-12-news-revamp/README.md) | 1단계 구현(v2 그림자 운영, Mapshot-API#154) | API, Front |
 | [트래픽·수익화(한계 안에서)](plans/2026-12-growth/README.md) | 0번(검색 기본기) PR 리뷰 중, 나머지 기획 | API, Front |
 | [도시뉴스 브리핑 후평가](plans/2026-12-news-eval/README.md) | 운영 중(2026-12-13 배포), 매일 Slack 요약 | API, admin |
 | [도시뉴스 한 갈래로(보도자료를 브리핑에 합치기)](plans/2026-12-news-unify/README.md) | 운영 중(2026-12-07 배포), 첫 주 브리핑 확인 중 | API, Front |
