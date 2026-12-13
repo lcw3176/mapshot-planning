@@ -44,6 +44,7 @@ mapshot-planning/
 
 | 날짜 | 결정 |
 |---|---|
+| 2026-12-13 | [네이버 지도에는 재가공(합성·가공·내보내기) 기능을 붙이지 않는다(NCP 답변)](decisions/2026-12-13-naver-map-reprocessing.md) |
 | 2026-11-26 | [세 지도 회사의 출력 범위를 맞추고, 분홍 칸은 실제 출력 범위로 반듯하게 그린다](decisions/2026-11-26-capture-extent.md) |
 | 2026-11-25 | [지도 SDK 리소스는 공식 로더로만, 지도 이미지 저장을 지시하지 않는다](decisions/2026-11-25-map-sdk-resources.md) |
 | 2026-11-25 | [배포 중단은 이미지 먼저 받기로 줄이고, 무중단은 DB 이전 뒤에](decisions/2026-11-25-deploy-downtime.md) |
