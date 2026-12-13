@@ -18,7 +18,8 @@ mapshot-planning/
 │   ├── front-code.md         Mapshot-Front 코드 규약
 │   └── post-deploy-qa.md     배포 후 점검 목록
 ├── architecture/             시스템 구성 소개
-│   └── overview.md
+│   ├── overview.md
+│   └── constraints.md        바깥 한계(약관·외부 데이터·LLM·인프라)와 접은 길. 새 기능 기획 전에 읽는다
 ├── decisions/                결정 기록. 결정 하나 = 파일 하나
 │   └── YYYY-MM-DD-주제.md
 ├── plans/                    기획. 기획 하나 = 폴더 하나
@@ -44,6 +45,7 @@ mapshot-planning/
 
 | 날짜 | 결정 |
 |---|---|
+| 2026-12-13 | [네이버 지도에는 재가공(합성·가공·내보내기) 기능을 붙이지 않는다(NCP 답변)](decisions/2026-12-13-naver-map-reprocessing.md) |
 | 2026-12-13 | [규칙 중 기계로 잡을 수 있는 것은 lint·테스트·훅으로 강제한다](decisions/2026-12-13-agent-harness.md) |
 | 2026-11-26 | [세 지도 회사의 출력 범위를 맞추고, 분홍 칸은 실제 출력 범위로 반듯하게 그린다](decisions/2026-11-26-capture-extent.md) |
 | 2026-11-25 | [지도 SDK 리소스는 공식 로더로만, 지도 이미지 저장을 지시하지 않는다](decisions/2026-11-25-map-sdk-resources.md) |
