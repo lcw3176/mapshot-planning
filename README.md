@@ -35,8 +35,8 @@ mapshot-planning/
 
 | 기획 | 상태 | 레포 |
 |---|---|---|
-| [도시뉴스 전면 개편](plans/2026-12-news-revamp/README.md) | v2 발행 전환 + 새 화면 구현, 배포 대기 (Mapshot-API#154, Mapshot-Front#95) | API, Front |
-| [트래픽·수익화(한계 안에서)](plans/2026-12-growth/README.md) | 0번(검색 기본기) PR 리뷰 중, 나머지 기획 | API, Front |
+| [도시뉴스 전면 개편](plans/2026-12-news-revamp/README.md) | v2 운영 중(2026-12-13 배포, 첫 발행 12/14). 다음: 나라장터 입찰(운영자 키 대기) | API, Front |
+| [트래픽·수익화(한계 안에서)](plans/2026-12-growth/README.md) | 0번(검색 기본기) 운영 중(2026-12-13), 나머지 기획 | API, Front |
 | [도시뉴스 브리핑 후평가](plans/2026-12-news-eval/README.md) | 운영 중(2026-12-13 배포), 매일 Slack 요약 | API, admin |
 | [도시뉴스 한 갈래로(보도자료를 브리핑에 합치기)](plans/2026-12-news-unify/README.md) | 운영 중(2026-12-07 배포), 첫 주 브리핑 확인 중 | API, Front |
 | [도시소식 지도 레이어](plans/2026-11-city-news-map/README.md) · [2단계 보도자료 풀이](plans/2026-11-city-news-map/explainer.md) | 지도 레이어 운영 중. 풀이 글은 일원화로 생성 중단(기존 글은 지도에서만) | API, Front |
