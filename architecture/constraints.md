@@ -113,6 +113,7 @@
 | 운영 서버(OCI)가 작다 | 헤드리스 Chromium(1~2GiB) 같은 무거운 작업은 못 올린다 |
 | `schema.sql` 이 매 기동 때 운영 DB 에 돈다 | 멱등하게만 쓴다, DROP 금지 (`🔒` `SchemaSqlTest`) |
 | Mapshot-API 는 비공개 레포 | GitHub Actions 분이 계정 단위로 과금 한도에 묶인다. CI 를 늘리기보다 로컬 훅으로 |
+| 프론트는 Cloudflare Pages(정적). 서버 쪽 처리는 Pages 함수(Workers 무료 하루 10만 요청) | 함수는 꼭 필요한 주소(`/news/:id` meta, `/sitemap.xml`)에만 건다. 함수 폴더 `jsconfig.json`(es2022)을 지우면 빌드가 깨진다(`plans/2026-12-growth`) |
 
 - **다시 볼 조건:** DB 를 서버 밖(Supabase 무료 등, 진행은 운영자 확인)으로 옮기면 무중단 배포·관리형 서비스를 다시 본다.
 
