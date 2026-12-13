@@ -34,6 +34,7 @@ mapshot-planning/
 
 | 기획 | 상태 | 레포 |
 |---|---|---|
+| [도시뉴스 브리핑 후평가](plans/2026-12-news-eval/README.md) | 기획 중(운영자 결정 3건 대기) | API, admin |
 | [도시뉴스 한 갈래로(보도자료를 브리핑에 합치기)](plans/2026-12-news-unify/README.md) | 운영 중(2026-12-07 배포), 첫 주 브리핑 확인 중 | API, Front |
 | [도시소식 지도 레이어](plans/2026-11-city-news-map/README.md) · [2단계 보도자료 풀이](plans/2026-11-city-news-map/explainer.md) | 지도 레이어 운영 중. 풀이 글은 일원화로 생성 중단(기존 글은 지도에서만) | API, Front |
 | [도시뉴스 AI 브리핑](plans/2026-06-news-ai-digest/README.md) | 운영 중 | API, Front |
