@@ -40,4 +40,7 @@
 
 - 레포 이름은 GitHub 이름 그대로(Mapshot-API, Mapshot-Front, mapshot-admin, mapshot-planning).
 - 머지 순서는 모든 열린 PR 을 다 적는다. 쌓아 올린(stacked) PR 은 "앞 PR 머지 후 base 를 master/main 으로" 를 같이 쓴다.
+- **쌓아 올린 PR 은 되도록 만들지 않는다.** 2026-12-13 Mapshot-API#150 이 base(`feat/agent-harness`)를 바꾸지 않은 채 머지돼 master 에 안 들어갔다(#151 로 다시 반영).
+  앞 PR 을 squash 머지하고 브랜치를 지우지 않으면 GitHub 이 뒤 PR 의 base 를 자동으로 바꿔주지 않는다.
+  꼭 쌓아야 하면 보고서 '머지 순서'에 **굵게** 적고, 레포 설정의 'Automatically delete head branches' 를 켜 두면 GitHub 이 base 를 자동으로 바꾼다.
 - 운영자가 할 일이 없으면 "없음" 이라고 쓴다. 빈칸으로 두지 않는다.
