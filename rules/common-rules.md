@@ -22,6 +22,8 @@ Mapshot-API, Mapshot-Front 둘 다에 적용한다. 규칙이 바뀌면 이 파�
 - 브랜치는 `feat/<주제>` 에서 작업하고 `master` 로 PR.
 - 커밋 메시지는 한국어, `feat:` / `fix:` / `style:` / `refactor:` / `docs:` 접두.
 - PR 본문: 무엇을 왜 바꿨는지, 화면이 바뀌면 스크린샷, 확인한 것과 못 한 것. 상세 기획은 이 레포 링크로.
+- 코드 PR 을 올리면 이 레포의 기획 문서(상태·PR 링크·결정)도 같이 고쳐 PR 을 올린다. 그 PR 본문이 작업 보고서다(`rules/work-report.md`: 한 일 → 결과 → 남은 일·머지 순서).
+  `🔒 장치` 코드 레포 PreToolUse 훅이 본문에 `mapshot-planning` 도 `기획: 해당 없음` 도 없는 `gh pr create` 를 막는다(`.claude/hooks/guard-pr-planning.sh`).
 
 ## 3. 광고(애드센스)
 
