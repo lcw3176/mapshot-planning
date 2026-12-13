@@ -11,6 +11,7 @@
 mapshot-planning/
 ├── README.md                 이 파일. 기획 목록도 여기서 관리
 ├── CLAUDE.md                 사람·AI가 이 레포에서 일할 때의 규칙
+├── .claude/skills/           Claude Code 스킬 (post-deploy-qa: 배포 후 점검)
 ├── rules/                    규칙
 │   ├── common-rules.md       두 레포 공통 규칙
 │   ├── api-code.md           Mapshot-API 코드 규약
@@ -46,6 +47,7 @@ mapshot-planning/
 | 날짜 | 결정 |
 |---|---|
 | 2026-12-13 | [네이버 지도에는 재가공(합성·가공·내보내기) 기능을 붙이지 않는다(NCP 답변)](decisions/2026-12-13-naver-map-reprocessing.md) |
+| 2026-12-13 | [규칙 중 기계로 잡을 수 있는 것은 lint·테스트·훅으로 강제한다](decisions/2026-12-13-agent-harness.md) |
 | 2026-11-26 | [세 지도 회사의 출력 범위를 맞추고, 분홍 칸은 실제 출력 범위로 반듯하게 그린다](decisions/2026-11-26-capture-extent.md) |
 | 2026-11-25 | [지도 SDK 리소스는 공식 로더로만, 지도 이미지 저장을 지시하지 않는다](decisions/2026-11-25-map-sdk-resources.md) |
 | 2026-11-25 | [배포 중단은 이미지 먼저 받기로 줄이고, 무중단은 DB 이전 뒤에](decisions/2026-11-25-deploy-downtime.md) |
