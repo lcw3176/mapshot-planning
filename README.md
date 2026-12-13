@@ -17,7 +17,8 @@ mapshot-planning/
 │   ├── front-code.md         Mapshot-Front 코드 규약
 │   └── post-deploy-qa.md     배포 후 점검 목록
 ├── architecture/             시스템 구성 소개
-│   └── overview.md
+│   ├── overview.md
+│   └── constraints.md        바깥 한계(약관·외부 데이터·LLM·인프라)와 접은 길. 새 기능 기획 전에 읽는다
 ├── decisions/                결정 기록. 결정 하나 = 파일 하나
 │   └── YYYY-MM-DD-주제.md
 ├── plans/                    기획. 기획 하나 = 폴더 하나
