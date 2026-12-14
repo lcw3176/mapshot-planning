@@ -148,3 +148,7 @@
 - [ ] 첫 실제 심판 호출 확인(배포 다음 날 11:30). 지금은 목으로만 확인
 - [ ] 브리핑에 생성 프롬프트 버전(`digest_prompt_version`)을 남기는 건 미뤘다 — 2단계 회귀 실험 때 같이
 - [ ] 2단계 회귀 실험 설계: 저장된 입력 + 새 프롬프트 → 같은 지표로 비교
+
+## 함정: Slack 한글이 전부 `?` (2026-12-14)
+
+후평가 Slack 요약이 첫날부터 `???` 로 왔다. `SlackClient` 가 Content-Type 의 charset 없이 String 본문을 보내 Spring 이 ISO-8859-1 로 썼다. 기존 에러 알림은 영어(클래스명·스택)라 드러나지 않았다. `application/json;charset=UTF-8` 지정, 회귀 테스트(`SlackClientCharsetTest`). Mapshot-API#156.
