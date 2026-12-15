@@ -38,6 +38,7 @@ mapshot-planning/
 | [도시뉴스 전면 개편](plans/2026-12-news-revamp/README.md) | v2 운영 중(2026-12-13 배포, 첫 발행 12/14). 나라장터 입찰 수집 배포(#155), 첫 수집 확인 중 | API, Front |
 | [트래픽·수익화(한계 안에서)](plans/2026-12-growth/README.md) | 0번(검색 기본기) 운영 중(2026-12-13), 나머지 기획 | API, Front |
 | [뉴스 밖 신규 기능 시장조사](plans/2026-12-feature-scan/reports/맵샷%20신규%20기능%20시장조사.md) | 조사 완료(2026-12-14). 질의·사업자등록 없이 0 좌표 표시 빼기 운영 중(Front#97). 1 길잡이 패널은 배포 후 접음. 4 캡처 마무리 표시는 만들기 전에 접음. 남은 후보 5→3, DXF·매스 접음 | Front |
+| [공공 API 조합 고유 기능](plans/2026-12-feature-scan/reports/공공%20API%20조합%20고유%20기능.md) | 조사 완료(2026-12-15). 1순위: 나라장터 입찰에 낙찰·계약 결과 잇기, 2순위: 사전규격 '곧 나올 용역'. 결정 대기 | API·Front |
 | [범위 공공자료 길잡이](plans/archive/2026-12-range-data-guide/README.md) | 접음 (2026-12-15, 캡처 방해·효과 없음, Front#99 되돌림) | Front |
 | [도시뉴스 브리핑 후평가](plans/2026-12-news-eval/README.md) | 운영 중(2026-12-13 배포), 매일 Slack 요약 | API, admin |
 | [도시뉴스 한 갈래로(보도자료를 브리핑에 합치기)](plans/2026-12-news-unify/README.md) | 운영 중(2026-12-07 배포), 첫 주 브리핑 확인 중 | API, Front |
