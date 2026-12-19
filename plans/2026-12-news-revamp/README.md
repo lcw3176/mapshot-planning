@@ -381,3 +381,17 @@ v1 글은 그대로 두고 화면이 `version` 으로 가른다.
 - 함정: Pages Functions 는 `functions/_lib/site.js` 의 비용 메모(Workers 무료 하루 10만 요청)에 도는 주소를 적어 둔다. 함수를 하나 더 두면 그 메모도 고친다.
 - [ ] 배포 뒤 `curl -sI https://kmapshot.com/bids` 에 `x-robots-tag: noindex` 가 있는지, **`/bids/`(끝 슬래시)도 같은지** 확인. 로컬 wrangler 에서는 `/bids/` 가 함수를 안 거쳤다. 화면 쪽 meta 가 있고 사이트 안 링크는 모두 `/bids` 라 위험은 작다. 안 거치면 `functions/bids/index.js` 를 더한다.
 - [ ] 배포 뒤 화면에서 광고가 안 뜨는지 확인
+
+## 9단계: 공유하기 (2026-12-20, Mapshot-Front)
+
+운영자가 "자동 생성 글은 뉴스 탭까지 와서 읽지 않는다"고 했다. 이미 읽은 사람이 팀 단톡방으로 대신 날라 주는 길부터 연다. 실무자가 단톡방으로 뉴스를 돌려 본다는 직접 근거는 없다(추정). 그래서 쓰이는지부터 잰다.
+
+- **만든 것**: 글 상세 '목록으로' 줄 오른쪽에 공유 버튼(`ShareButton.vue`). 휴대폰은 Web Share API, 안 되면 링크 복사 + 토스트.
+- **링크**: `https://kmapshot.com/news/{id}?utm_source=share`. 현재 주소를 쓰지 않는다(`?page=`, `#press-` 가 섞인다). canonical 은 `functions/news/[id].js` 가 `SITE + id` 로만 만들어 utm 이 섞이지 않는다.
+- **측정**: GA4 이벤트 `news_share`(`method`: `native`|`copy`, `post_id`). 공유창을 닫은 것(AbortError)과 복사 실패는 세지 않는다. 공유 링크로 들어온 방문은 `utm_source=share`.
+- **함정**: 버튼을 제목 줄에 두면 안 된다. v2 브리핑은 `NewsBriefV2` 가 제목을 직접 그려 v1·풀이 글에만 보인다. 그래서 카드 밖 '목록으로' 줄에 둔다(지안 리뷰).
+- **안 한 것**: 카카오 SDK(약관), 항목별 미리보기 제목, 입찰 항목 공유, 지도 화면 버튼. 이메일 뉴스레터·카톡 채널은 비용·개인정보·운영 부담 때문에 운영자에게 물을 것으로 남김.
+- **다음 조각**: '오늘의 발표' 옆 버튼(`#press-{id}`, `NewsBriefV2.vue` — Front#103 머지 뒤), 항목별 미리보기 제목, RSS 피드(`/news/feed.xml`).
+- [ ] 2~4주 뒤 GA4 `news_share` 수와 `utm_source=share` 유입 수. 목표 숫자는 정하지 않았다. 0에 가까우면 접는다
+- [ ] 카톡으로 `/news/<번호>` 를 보내 미리보기 제목·설명 확인(아무도 아직 확인하지 않았다)
+- [ ] 운영자에게 물을 것: 기본 og:image 교체(2026-12-growth 남은 일에 있음), 이메일 뉴스레터·카톡 채널을 할지
