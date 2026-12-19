@@ -351,3 +351,10 @@ v1 글은 그대로 두고 화면이 `version` 으로 가른다.
 - 규칙을 고칠 때는 `NaraBidFilterTest` 의 공고명 36개가 그대로 나뉘는지 본다.
 - 이미 발행된 글의 입찰 목록은 바뀌지 않는다.
 - 배포 확인(2026-12-19 16:35): `/news/bids` 최근 30일 42건 → 31건. 빠진 공고명은 위 9개뿐이다.
+
+### 목록 미리보기의 `&middot;` (2026-12-19, Mapshot-API#165)
+
+- 12/19 글(id 321) preview 에 `&middot;` 가 글자로 나왔다(`/news/list` GET 으로 확인). 원인: `BriefHtml.esc` 가 인코딩 없이 `htmlEscape` 를 불러 '·' 까지 엔티티로 바꿨다. 풀이 글 쪽(`PressExplainerWriter.esc`)은 이미 `"UTF-8"` 로 고쳐져 있었다.
+- 고친 것: `BriefHtml.esc` 에 `"UTF-8"`, `toPreview` 는 태그를 지운 뒤 엔티티를 풀고 120자를 센다(저장된 글 포함, 본문은 안 건드림).
+- 함정: 브리핑에 HTML 을 만드는 곳이 둘이면 이스케이프 방식이 같아야 한다. 새 글쓰기 코드를 붙일 때 `esc` 를 같은 방식으로 쓴다.
+- [ ] 배포 뒤 `/news/list` id 321 preview 에서 `&middot;` 가 사라졌는지 GET 으로 확인
