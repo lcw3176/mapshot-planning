@@ -61,7 +61,7 @@
 ## Mapshot-API
 
 - Java 17, Spring Boot 3.2, Spring Data JPA, H2(파일). Docker 이미지로 배포(`docker-compose`).
-  - 배포: master 푸시 → 이미지 빌드(Jib) → Docker Hub, 수동 `deploy-prod` 가 OCI 서버에서 `pull → up -d`(중단 단축, `decisions/2026-11-25-deploy-downtime.md`)
+  - 배포: master 푸시 → 이미지 빌드(Jib) → Docker Hub, 수동 `deploy-prod` 가 OCI 서버에서 `pull → up -d`(중단 단축, `decisions/2026-11-25-deploy-downtime.md`). 환경변수는 GitHub 에서 바꾼다(`decisions/2026-12-19-env-from-github.md`)
 - 패키지 구조: `presentation`(컨트롤러) / `application`(기능 서비스) / `domain`(엔티티·리포지토리) / `infra`(외부 클라이언트·설정·인증·로깅)
 - 주요 기능
   - 지도 템플릿 `/map/{naver|kakao|google|layer}`: 요청 → `RateLimitInterceptor`(bucket4j, `/map/**` 에만, IP 별이 아닌 전역 버킷 1개) → `MapTemplatesController` 가 Thymeleaf 템플릿을 렌더
