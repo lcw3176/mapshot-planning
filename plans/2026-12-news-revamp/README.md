@@ -3,7 +3,7 @@
 > 상태: v2 운영 중(2026-12-13 20:48 배포, 첫 v2 발행 2026-12-14 11:00). 5단계 나라장터 입찰 수집 운영 중(키 인코딩 수정 Mapshot-API#156, 2026-12-14 17:27 배포 → 첫 수집 48건). 거르기 조이기 Mapshot-API#157(배포). 브리핑 입찰 꼭지 Mapshot-API#158·Mapshot-Front#96. 꼭지는 그다음
 > 6단계(고르는 기준·언론 기사·내용 보강): 2026-12-19 15:47 배포(Mapshot-API#161·Mapshot-Front#100). 첫 적용 글은 12/20 11:00
 > 7단계(입찰에 낙찰 결과): 2026-12-19 16:22 배포(Mapshot-API#163·Mapshot-Front#101). 새 꼭지가 실릴 첫 글은 12/20 11:00
-> 8단계(입찰 전체 보기 /bids): Mapshot-Front PR 대기(머지하면 바로 배포). API 는 변경 없음(`/news/bids` 그대로)
+> 8단계(입찰 전체 보기 /bids): 2026-12-19 17:44 머지·배포(Mapshot-Front#103). API 는 변경 없음(`/news/bids` 그대로)
 > 시작: 2026-12-13 · 관련 레포: API, Front
 > 관련 PR: Mapshot-API#154(파이프라인·발행 전환), Mapshot-Front#95(새 화면) — 둘 다 2026-12-13 머지·배포. 배포 후 점검 규칙 보완: mapshot-planning#8
 
@@ -379,5 +379,6 @@ v1 글은 그대로 두고 화면이 `version` 으로 가른다.
 - **noindex 는 서버 응답에도 넣는다**(`functions/bids.js`: meta + `X-Robots-Tag`). 화면의 JS 로만 넣으면 JS 를 안 돌리는 크롤러(네이버 Yeti 등)는 noindex 를 못 본다. 브리핑 글마다 `/bids` 링크가 생겨 크롤러가 반드시 닿는다. `/news/:id` 와 같은 방식.
 - 문구 함수(`won`, `resultHead`, `resultFacts`)는 `src/assets/js/naraBid.js` 로 옮겨 브리핑 화면과 같이 쓴다. 내용은 그대로.
 - 함정: Pages Functions 는 `functions/_lib/site.js` 의 비용 메모(Workers 무료 하루 10만 요청)에 도는 주소를 적어 둔다. 함수를 하나 더 두면 그 메모도 고친다.
-- [ ] 배포 뒤 `curl -sI https://kmapshot.com/bids` 에 `x-robots-tag: noindex` 가 있는지, **`/bids/`(끝 슬래시)도 같은지** 확인. 로컬 wrangler 에서는 `/bids/` 가 함수를 안 거쳤다. 화면 쪽 meta 가 있고 사이트 안 링크는 모두 `/bids` 라 위험은 작다. 안 거치면 `functions/bids/index.js` 를 더한다.
-- [ ] 배포 뒤 화면에서 광고가 안 뜨는지 확인
+- [x] 배포 뒤 확인(2026-12-19 17:52, 운영 GET): `/bids` 와 `/bids/`(끝 슬래시) 모두 `x-robots-tag: noindex` 응답 헤더와 본문 meta robots 1개. 끝 슬래시도 함수를 거친다(로컬 wrangler 와 달랐다).
+  - **함정: `curl -I`(HEAD)로는 이 헤더가 안 보인다.** HEAD 요청은 `onRequestGet` 함수를 안 타고 정적 파일로 가는 것으로 보인다(원인은 코드로 확인하지 않았다. HEAD 에 헤더가 없다는 것만 확인). 헤더는 `curl -s -D - -o /dev/null <주소>`(GET)로 본다. 크롤러는 GET 이라 문제 없다.
+- [ ] 배포 뒤 화면에서 광고가 안 뜨는지 확인(코드·QA 로는 `AdsView`·`AdSlot` 없음을 봤다. 실제 화면은 아직)
