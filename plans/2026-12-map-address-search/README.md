@@ -1,8 +1,8 @@
 # 지도 장소 검색: 지번 주소로 찾고, 결과를 누르면 캡처 범위 잡기
 
-> 상태: 운영 중(Front#109 2026-12-20 배포). 배포 뒤 실제 SDK 로 두 번째 검색 문제를 찾아 Front 마커 `markRaw` 로 고침
+> 상태: 운영 중(Front#109 2026-12-20 배포). 배포 뒤 실제 SDK 로 두 번째 검색 문제를 찾아 마커 `markRaw` 로 고침(Front#112 머지, 배포 뒤 운영 확인 대기)
 > 시작: 2026-12-20 · 관련 레포: Front
-> 관련 PR: Mapshot-Front#109, 마커 markRaw 고침 PR(아래)
+> 관련 PR: Mapshot-Front#109, #112(마커 markRaw 고침) · mapshot-planning#44, #46
 
 ## 왜 하나
 

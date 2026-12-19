@@ -1,8 +1,8 @@
 # 도시계획 용역 입찰·브리핑 RSS 피드
 
-> 상태: 첫 조각 코드 완료·QA 중(2026-12-20, Front PR). 배포 뒤 확인과 4주 뒤 판정이 남음
+> 상태: 운영 중(2026-12-20 배포, 운영 확인 pass). 4주 뒤 GA4 로 판정
 > 시작: 2026-12-20 · 관련 레포: Front
-> 관련 PR:
+> 관련 PR: Mapshot-Front#105(피드·안내 글줄), #107(같은 공고 묶기), #108(/bids 화면 묶기) · mapshot-planning#38, #39, #41, #43
 
 ## 왜 하나
 
@@ -114,5 +114,6 @@
 - [ ] sitemap 제출 확인(제출하기로 했다. 색인 글 수는 2주 뒤 Search Console 에서 볼 수 있으면 본다)
 - [ ] 슬랙 RSS 앱이 가져가는 주기(확인 못 함. 함수 실행 수에 영향을 줄 수 있다)
 - [ ] 조달청 나라장터의 로그인 후 맞춤·관심 공고 알림 기능 유무(확인 못 함)
-- [ ] 배포 뒤 GET 으로 `/bids/feed.xml` 에 noindex 가 있는지(`curl -s -D - -o /dev/null`), W3C 피드 검증기 통과 여부, 테스트 슬랙 채널에서 `/feed subscribe`
+- [x] 배포 뒤 운영 GET(2026-12-20, QA live pass): `/bids/feed.xml` 200·`x-robots-tag: noindex`·XML 파싱, `/news/feed.xml` 200, W3C 피드 검증기 둘 다 valid
+- [ ] 테스트 슬랙 채널에서 실제 `/feed subscribe` (확인 못 함)
 - [ ] 4주 뒤 멈추는 기준 판정(GA4 `utm_source=rss` 세션)

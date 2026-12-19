@@ -1,8 +1,8 @@
 # 템플릿 제작: 빠진 설정을 알림 하나로
 
-> 상태: 첫 조각 코드 완료·QA 중(2026-12-20)
+> 상태: 운영 중(2026-12-20 배포, 운영 확인 pass: 막힘 경로 알림·`template_blocked`). 4주 뒤 GA4 로 판정
 > 시작: 2026-12-20 · 관련 레포: Front
-> 관련 PR:
+> 관련 PR: Mapshot-Front#111 · mapshot-planning#45
 
 ## 왜 하나
 
@@ -19,7 +19,7 @@
   - 카카오 SDK 와 window 에 기대지 않는다.
 - 같은 파일의 `missingSettingsMessage(missing, { pressEnabled })` → alert 문구.
   - 첫 줄은 '템플릿을 만들려면 먼저'이고, 항목마다 한 줄씩 붙인다.
-  - `range` 이면서 도시소식이 켜져 있으면 '도시소식을 끄고 지도를 클릭해 분홍 범위를 잡아 주세요'라고 쓴다.
+  - `range` 이면서 도시소식이 켜져 있으면 '도시소식을 끄고 지도를 클릭해 분홍 범위 잡기'라고 쓴다.
 - `startCapture()`: 빠진 것이 있으면 `template_blocked` 를 보내고, alert 를 한 번 띄운 뒤 return 한다. 없으면 `template_open` 을 보내고 지금과 같은 `makeTrace` → `make*Template` 로 간다.
 - GA4 는 지도 화면(SPA)에서만 보낸다. `trackPlace` 와 같은 방식(try/catch, 실패해도 흐름은 그대로)을 쓴다.
   - `template_open`: `{ company, base_map, only_layers }`. 고정된 선택지 값만 담는다.
