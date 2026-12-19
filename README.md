@@ -52,6 +52,7 @@ mapshot-planning/
 
 | 날짜 | 결정 |
 |---|---|
+| 2026-12-19 | [운영 환경변수는 GitHub 에 적고 배포할 때 서버 파일에 합친다](decisions/2026-12-19-env-from-github.md) |
 | 2026-12-13 | [네이버 지도에는 재가공(합성·가공·내보내기) 기능을 붙이지 않는다(NCP 답변)](decisions/2026-12-13-naver-map-reprocessing.md) |
 | 2026-12-13 | [규칙 중 기계로 잡을 수 있는 것은 lint·테스트·훅으로 강제한다](decisions/2026-12-13-agent-harness.md) |
 | 2026-11-26 | [세 지도 회사의 출력 범위를 맞추고, 분홍 칸은 실제 출력 범위로 반듯하게 그린다](decisions/2026-11-26-capture-extent.md) |
