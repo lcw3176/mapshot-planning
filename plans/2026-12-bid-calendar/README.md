@@ -1,8 +1,8 @@
 # 입찰 마감일을 내 캘린더에 넣기
 
-> 상태: 첫 조각 코드 완료·QA 중(2026-12-20, Front PR)
+> 상태: 운영 중(2026-12-20 배포, 운영 확인 pass). 4주 뒤 GA4 로 판정
 > 시작: 2026-12-20 · 관련 레포: Front
-> 관련 PR:
+> 관련 PR: Mapshot-Front#106 · mapshot-planning#40
 
 ## 왜 하나
 
@@ -14,7 +14,7 @@
 
 ## 무엇을 만드나 (첫 조각)
 
-- 브리핑 입찰 꼭지에서 마감 전 공고마다 작은 글자 버튼 '캘린더'. 누르면 'Google 캘린더'와 '.ics 파일'이 나온다.
+- 브리핑 입찰 꼭지에서 마감 전 공고마다 작은 글자 버튼 '캘린더에 넣기'. 누르면 'Google 캘린더'와 '.ics 파일(아웃룩·애플)'이 나온다.
   - Google: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=…&dates=…&ctz=Asia/Seoul&details=…`
   - .ics: 브라우저에서 Blob 으로 만든다. VALARM 은 마감 기준 하루 전(`TRIGGER;RELATED=END:-P1D`. 기본값은 일정 시작 기준이라 마감 25시간 전에 울린다).
 - 일정
